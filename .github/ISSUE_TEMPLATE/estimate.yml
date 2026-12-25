@@ -1,0 +1,22 @@
+name: Estimation problem
+description: Report unexpected calculations or clarify an estimate
+title: "[Estimate]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not upload a private recording, file path, screenshot or account information. A synthetic example with the same behavior is ideal. Recordings can fail for reasons other than disk space; this tool estimates capacity only.
+  - type: textarea
+    attributes:
+      label: What did you expect, and what happened?
+      description: Include a redacted or synthetic JSON report if helpful.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Python version and OS
+      placeholder: Python 3.12, Windows 11
+  - type: input
+    attributes:
+      label: Tool version
+      placeholder: 0.1.0
