@@ -1,0 +1,26 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.12"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run unit and CLI tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test the module entry point
+        run: python -m recording_space_preflight --sample-bytes 10 --sample-seconds 10 --target-seconds 10 --free-bytes 1000 --reserve-mib 0 --json
